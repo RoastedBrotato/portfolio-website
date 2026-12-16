@@ -1,0 +1,132 @@
+---
+title: "Fixing Moementum showed me what GymLink needs"
+description: "My first real winter, ten days of upgrades to a coaching app ten people use every day, and what they taught me about getting GymLink ready to launch."
+date: "2026-12-16"
+tags: ["yapping", "website-development", "saas", "mobile"]
+draft: false
+---
+
+> "The users find the bugs first. Every time."
+
+Coming from the desert, this is the first real winter of my life, and people keep telling me it gets worse. I'm super excited for it. The winter drip game is strong, and I've been out at thrift stores gawking at jackets, hoping to find a piece I can vibe with.
+
+Sadly no luck so far, and staying indoors in the cold started getting to my head.
+
+So I did what everyone does, and started stepping out with friends more often.
+
+Hot drinks taste so much better in winter. They soothe your soul. I'm drinking a lot less Coke Zero and a lot more tea and coffee now.
+
+The fireplaces at every restaurant and café are the highlight of winter. They shift the whole mood and make me feel like I've just found a rest point.
+
+Games using lanterns and fireplaces as rest points makes so much more sense now.
+
+I've been gaming a bit again too: a bit of Elden Ring, some Phantom Blade Zero, and a lot of Slay the Spire.
+
+I also met some people who gave me a lot of business ideas and things to try, and I've been busy figuring those out and building some of them. No luck so far, but we keep going till something works out.
+
+What I really wanted to write about, though, is all the fitness-related development I've been doing, and the features that came out of it. Details below.
+
+## Moementum and GymLink
+
+Quick recap if you're new here. [Moementum](https://moementum.fit/) is the coaching platform I built for a personal trainer. His clients log their workouts, their morning and night check-ins, their measurements and progress photos, and he reviews all of it and replies against each session. Ten clients use it every day.
+
+GymLink is what Moementum turned into. In September I took the whole training side of Moementum, split it into its own repo, and started building a marketplace around it: coaches sign up, get verified, set their own packages, and clients find them, sign up and train under their plan.
+
+So there are two apps now. Moementum is still running for one trainer and his ten clients, and GymLink is the bigger version that hasn't launched yet.
+
+This month I went back to Moementum for a proper round of upgrades. I thought I was just fixing one client's app. It turned into the best launch prep GymLink could have had.
+
+## What changed in Moementum
+
+Ten pull requests in ten days. Here's what they did.
+
+### Faster
+
+The app felt slow, and it was. It was doing a lot of things more than once.
+
+- **Auth is checked once per request.** Before, a single page could ask Supabase "who is this?" up to three times, plus look up the profile again every time.
+- **Photos are signed in one batch.** Every progress photo needs a signed URL. That used to be one request per photo. Now it's one request for all of them, and the thumbnails load lazily.
+- **No double renders.** Some saves refreshed the page twice, once on their own and once more on purpose. The second one is gone.
+- **Database indexes, and cheaper security rules.** I added indexes for the queries that run all the time, and wrapped the row-level security checks so they run once per query instead of once per row.
+- **Pages respond straight away.** Loading screens on the client and coach areas, the dashboard streams in behind a skeleton, and going back to a page you saw in the last 30 seconds is instant.
+
+### Built for a phone
+
+The clients log on their phones, usually at the gym, between sets. So the client side got rebuilt for that:
+
+- A tab bar at the bottom, and a quick-log sheet.
+- Forms that work on a phone first.
+- A logbook split into two tabs. **Workout** is what you're doing today, plus your last session. **History** is everything before that.
+- Your previous numbers show up once, in a "Prev" column you can tap, instead of being copied into every input.
+
+The coach mostly works on a laptop, so his side went the other way: a roster that shows each client's status and how closely they're sticking to the plan, a rebuilt dashboard, and a detail page for each client with tabs.
+
+Then I did a design pass to make the whole thing quieter. Calmer colours, no glows or gradients, sentence-case labels, slower motion. Nothing new, just less noise.
+
+### Multiple plans
+
+Before, saving a new workout or diet plan always replaced the old one. Now the coach can keep as many plans per client as he wants, some active and some archived. Any plan can be previewed, edited, archived or brought back. If a client has more than one active plan, they get a switcher, and an old logbook session opens the plan it was logged against, even an archived one.
+
+The nice part: no database change. The `is_active` column was already there. All the plans that had been "replaced" over the months were still in the database, so they showed up in the archive the moment the feature went live.
+
+### The bugs that didn't say anything
+
+These are the ones I care about most. None of them crashed anything. They just quietly did the wrong thing.
+
+- **Coach replies that disappeared.** The coach could reply to a client's weekly feedback, the app said "sent", and the reply was gone. The database's security rules had no policy that let a coach update that table, so the write was refused without an error. Added the policy, and now the app checks that a row was actually saved before it says so.
+- **Notifications that never arrived.** When the coach left feedback on a workout, the client was never notified. The feedback was saved with the admin key, which skips the database trigger that sends the notification. It's saved as the coach now.
+- **Photos that "went missing."** The coach's media tab only loaded the twelve most recent check-ins, so anything older than about three months looked like it was gone. No data was lost, it just wasn't loading.
+- **Weeks starting on Sunday.** Dates were worked out in UTC, so for everyone east of UTC (that's all of us, in Doha and Pakistan) the week started a day early. It uses local dates now.
+- **Blank error pages.** The error screen was built wrong, so a server error showed up as a blank page. Now you get an actual error screen with a retry button.
+- **Removed clients could still log in.** Removing a client now locks them out properly, both in the app and in the database.
+
+## What it taught me about GymLink
+
+This is where it gets interesting.
+
+GymLink didn't rewrite the training side. It inherited it. The logbook in GymLink still saves its drafts under a key that starts with `moementum:`. So every bug that shows up in Moementum is a bug GymLink might have too. And Moementum has ten people using it every day, while GymLink has none yet. Real use finds things that testing doesn't.
+
+Two things got a lot clearer:
+
+**1. The database rules are the product.** In Moementum, there's a web server between the user and the database, so a missing rule can at least be caught somewhere. GymLink's mobile app has no server of its own. The screens read and write Supabase directly with the user's session, so the row-level security rules are the *only* thing deciding who can read and write what. The coach reply bug was a missing rule that failed silently. In GymLink that kind of bug would be everywhere a phone writes data. So every write has to check that it actually landed, and every rule needs a test, not just to exist.
+
+GymLink already has the start of this: a script that creates two separate coaching businesses with a client and data in every table, signs in as each person, and checks that nobody can see or change anything from the other business. Moementum made it clear that check is the most important file in the repo.
+
+**2. Make the training side solid first. The marketplace can wait.** Everything that changed in Moementum this month was about training: more than one plan, a faster logbook, replies that actually arrive. None of it was about payments. That's the same order GymLink is already going in: walk the training product end to end against the live database first, then the payments.
+
+## Getting GymLink ready to launch
+
+Here's where it stands.
+
+### The web app is built
+
+Coaches sign up and go through verification: a certification, a social handle and an ID check, reviewed by a person before the coach can show up in the public directory. They set their own packages, at their own prices, shown in their local currency. Clients find a coach, get approved, and train under their plan with the whole Moementum toolkit: workouts, diet, morning and night check-ins, measurements, progress photos and feedback.
+
+Since September it has also picked up:
+
+- **Coach levels** (Basic, Certified and Pro), set by staff when a coach is approved.
+- **Reviews**, from a coach's own clients only.
+- **Meals and water** tracking.
+- **Plan import.** A coach can paste, upload or dictate a plan instead of typing it in, and AI pulls the workout or diet plan out of it for the coach to check. Each coaching business has to switch it on.
+- **The boring stuff a launch needs.** A privacy policy and terms, account deletion from inside the app, a health check that confirms the deploy can actually reach its database, proper error pages, and dates that follow the user's time zone.
+
+### The mobile app is almost there
+
+The mobile app is in its final stretch. It's one Expo (React Native) app for both sides. After you sign in, it shows the client area or the coach area depending on who you are.
+
+- **Clients** get five tabs: Today, Workout, Progress, Coach and Me.
+- **Coaches** get Clients, Requests and Account.
+- It shares the web app's types and logic (dates, tracking, workouts, feedback) directly, so the two can't drift apart.
+- Progress photos, the bundle identifiers and the build profiles for the stores are in.
+
+### What's left
+
+1. **Payments.** This is the big one. The plan was Stripe, and Stripe supports neither Pakistan nor Qatar, our two main markets. And taking a client's money and paying a coach out of it is regulated, so how the money moves has to be decided properly before launch, not after. Payments stay switched off until then.
+2. **Bringing Moementum's fixes over.** Every bug from this month gets checked against GymLink, starting with the database rules.
+3. **The store builds.** Final testing on real phones, then the App Store and Google Play.
+
+## Anyway
+
+I went into December thinking I was maintaining an old project. I came out of it with a launch checklist for a new one.
+
+Ten people using Moementum every day did more for GymLink than any test I could have written. More on the launch soon.
