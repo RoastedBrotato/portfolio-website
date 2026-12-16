@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site}/services/software`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site}/services/creative`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site}/quote`, changeFrequency: "yearly", priority: 0.8 },
+    { url: `${site}/contact`, changeFrequency: "yearly", priority: 0.8 },
     { url: `${site}/work`, changeFrequency: "monthly", priority: 0.8 },
     ...getStudies().map((item) => ({
       url: `${site}/work/${item.slug}`,

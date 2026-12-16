@@ -23,7 +23,7 @@ const INITIAL_STATE: QuoteFormState = { status: "idle" };
  * homepage and /services link there instead of embedding a copy. Older leads
  * may carry "pricing" or "home" from before that change.
  */
-export type QuotePlacement = "quote-page";
+export type QuotePlacement = "quote-page" | "contact-page";
 
 /** Native <select> for keyboard and screen-reader behaviour, styled to match the inputs. */
 function Select({
@@ -42,8 +42,17 @@ function Select({
   required?: boolean;
   invalid?: boolean;
   placeholder: string;
-  options: readonly { value: string; label: string }[];
+  /** With a `group`, options render under <optgroup>s, in first-seen order. */
+  options: readonly { value: string; label: string; group?: string }[];
 }) {
+  const groups = options.some((option) => option.group)
+    ? [...new Set(options.map((option) => option.group ?? ""))]
+    : null;
+  const renderOption = (option: { value: string; label: string }) => (
+    <option key={option.value} value={option.value}>
+      {option.label}
+    </option>
+  );
   return (
     <div className="relative">
       <select
@@ -57,11 +66,13 @@ function Select({
         <option value="" disabled={required}>
           {placeholder}
         </option>
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
+        {groups
+          ? groups.map((group) => (
+              <optgroup key={group} label={group}>
+                {options.filter((option) => (option.group ?? "") === group).map(renderOption)}
+              </optgroup>
+            ))
+          : options.map(renderOption)}
       </select>
       <ChevronDown
         size={16}

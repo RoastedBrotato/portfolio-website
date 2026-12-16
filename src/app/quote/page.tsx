@@ -3,13 +3,14 @@ import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { BookCallButton } from "@/components/ui/BookCallButton";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { QuoteFormFromUrl } from "@/components/quote/QuoteFormFromUrl";
 import { siteConfig } from "@/data/config";
 
 export const metadata: Metadata = pageMetadata({
   title: "Get a quote",
   description:
-    "Tell me about your landing page, brand site or 3D product showcase. I reply within one working day with questions or a quote.",
+    "Tell me about your website, web app, in-house software, or social media and design work. I reply within one working day with questions or a quote.",
   path: "/quote",
 });
 
@@ -29,10 +30,11 @@ export default function QuotePage() {
           </a>
         }
       >
-        {siteConfig.bookingUrl ? (
+        {siteConfig.bookingUrl || siteConfig.whatsapp ? (
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
             <p className="text-foreground-subtle text-sm">Rather talk it through?</p>
             <BookCallButton placement="quote-page" size="md" />
+            <WhatsAppButton placement="quote-page" size="md" />
           </div>
         ) : null}
       </PageHeader>

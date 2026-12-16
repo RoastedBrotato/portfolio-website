@@ -214,13 +214,13 @@ export const customQuote = {
 };
 
 /** "Something else" is the catch-all at the bottom of the quote form's select. */
-export const projectTypes = [
-  ...packages.map((pkg) => ({ value: pkg.id, label: pkg.name })),
-  ...softwareServices.map((pkg) => ({ value: pkg.id, label: pkg.name })),
-  ...creativePackages.map((pkg) => ({ value: pkg.id, label: pkg.name })),
-  { value: customQuote.id, label: "Custom project" },
-  { value: "other", label: "Something else" },
-] as const;
+export const projectTypes: readonly { value: string; label: string; group: string }[] = [
+  ...packages.map((pkg) => ({ value: pkg.id, label: pkg.name, group: "Websites" })),
+  ...softwareServices.map((pkg) => ({ value: pkg.id, label: pkg.name, group: "Software" })),
+  ...creativePackages.map((pkg) => ({ value: pkg.id, label: pkg.name, group: "Creative" })),
+  { value: customQuote.id, label: "Custom project", group: "Other" },
+  { value: "other", label: "Something else", group: "Other" },
+];
 
 export type ProjectType = (typeof projectTypes)[number]["value"];
 

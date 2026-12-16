@@ -21,6 +21,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { CommandPaletteProvider } from "@/components/CommandPalette";
 import { AnalyticsListener } from "@/components/AnalyticsListener";
 import { Cursor } from "@/components/Cursor";
+import { FloatingContact } from "@/components/FloatingContact";
 import { RegionSync } from "@/components/pricing/RegionPricing";
 import { REGION_SCRIPT } from "@/lib/region";
 import { MotionProvider } from "@/components/MotionProvider";
@@ -154,6 +155,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </SmoothScroll>
             <AnalyticsListener />
           <RegionSync />
+            <FloatingContact />
             <Cursor />
           </CommandPaletteProvider>
         </MotionProvider>

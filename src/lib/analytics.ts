@@ -12,6 +12,10 @@ export type AnalyticsEvent =
   | "quote_start"
   | "quote_submit"
   | "booking_click"
+  /** A WhatsApp button; the label says which one. */
+  | "whatsapp_click"
+  /** The email address was clicked, anywhere on the site. */
+  | "email_click"
   | "social_click"
   /** The hero's 3D scene rendered its first frame; `tier` is full / lite / still. */
   | "hero_scene_loaded"

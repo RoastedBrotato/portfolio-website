@@ -133,6 +133,14 @@ export function siteGraph() {
         founder: { "@id": PERSON_ID },
         areaServed: AREAS_SERVED,
         priceRange: "$$",
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          email: siteConfig.email,
+          url: absolute("/contact"),
+          availableLanguage: ["en", "ur"],
+          ...(siteConfig.whatsapp ? { telephone: siteConfig.whatsapp } : {}),
+        },
         sameAs,
       },
       {

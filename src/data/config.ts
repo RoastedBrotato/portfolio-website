@@ -13,9 +13,12 @@ export const siteConfig: SiteConfig = {
   linkedin: "https://www.linkedin.com/in/waleedajaz/",
   instagram: "https://www.instagram.com/waleedbrotato.dev/",
   x: "https://x.com/brotatodev",
-  // Set NEXT_PUBLIC_BOOKING_URL (Cal.com or Calendly) in the environment, or
-  // paste the link here. NEXT_PUBLIC_ so it's inlined into the client navbar too.
-  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
+  // NEXT_PUBLIC_BOOKING_URL in the environment overrides this. NEXT_PUBLIC_ so
+  // it's inlined into the client navbar too.
+  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || "https://calendly.com/waleedajaz1996/30min",
+  // WhatsApp, in international format with or without the +, e.g. "+974 5555 1234".
+  // Empty hides every WhatsApp button. NEXT_PUBLIC_WHATSAPP_NUMBER overrides it.
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
   location: "Doha · Islamabad",
   availability: "Booking client projects",
   resumeUrl: "/resume.pdf",

@@ -1,6 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { BookCallButton } from "@/components/ui/BookCallButton";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { trackAttrs } from "@/lib/analytics";
 import { Section, type SectionTone } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { RevealText } from "@/components/ui/RevealText";
@@ -39,11 +41,13 @@ export function ContactCTA({ index, tone }: { index?: number; tone?: SectionTone
             Start a project
             <ArrowRight size={18} />
           </Button>
+          <WhatsAppButton placement="contact" size="lg" />
           <BookCallButton placement="contact" size="lg" variant="secondary" />
         </div>
 
         <a
           href={`mailto:${siteConfig.email}`}
+          {...trackAttrs("email_click", "contact")}
           className="text-foreground-muted hover:text-foreground mt-8 inline-block text-sm underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-accent"
         >
           {siteConfig.email}
