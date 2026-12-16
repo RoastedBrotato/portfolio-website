@@ -18,6 +18,7 @@ export function PackageCard({
   cta,
   external = false,
   highlighted = false,
+  stacked = false,
   footer,
 }: {
   /** Anchor for deep links, e.g. /services#interactive-3d from the homepage rows. */
@@ -33,6 +34,9 @@ export function PackageCard({
   /** Opens in a new tab: the card points off-site. */
   external?: boolean;
   highlighted?: boolean;
+  /** Price and timeline one above the other: for three-up grids, where the
+   *  card is too narrow to fit them side by side. */
+  stacked?: boolean;
   /** Extra content under the CTA, e.g. a Book a call button. */
   footer?: React.ReactNode;
 }) {
@@ -48,7 +52,7 @@ export function PackageCard({
       <p className="text-foreground-muted mt-3 text-base leading-relaxed">{outcome}</p>
 
       {price !== undefined || timeline ? (
-        <dl className="border-border mt-6 grid grid-cols-2 gap-4 border-y py-5">
+        <dl className={cn("border-border mt-6 grid gap-4 border-y py-5", stacked ? "grid-cols-1" : "grid-cols-2")}>
           {price !== undefined ? (
             <div>
               <dt className="text-foreground-subtle text-xs uppercase tracking-[0.08em]">

@@ -101,6 +101,7 @@ export function LeadWorkCard({ item }: { item: WorkItem }) {
         <MediaPreview
           media={item.media}
           sizes="100vw"
+          priority
           className="border-x-0 aspect-[4/5] sm:aspect-[21/9]"
         />
         {/* Darkens only the strip the title sits on, so it holds over any frame. */}

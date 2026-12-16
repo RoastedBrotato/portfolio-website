@@ -32,7 +32,16 @@ export const regionList: Region[] = ["intl", "pk"];
 /** A whole number per region, in that region's currency, or TODO_PRICE. */
 export type RegionalPrice = Record<Region, number | typeof TODO_PRICE>;
 
-export type PackageId = "immersive-landing" | "brand-experience" | "interactive-3d";
+export type PackageId =
+  | "immersive-landing"
+  | "brand-experience"
+  | "interactive-3d"
+  | "social-content"
+  | "brand-design"
+  | "creative-strategy"
+  | "web-app"
+  | "business-software"
+  | "api-backend";
 
 export interface Package {
   id: PackageId;
@@ -44,6 +53,8 @@ export interface Package {
   startingFrom: RegionalPrice;
   /** Gets the accent treatment. At most one. */
   highlighted?: boolean;
+  /** Printed after the price, e.g. "/ month" for a retainer. */
+  priceSuffix?: string;
 }
 
 export const packages: Package[] = [
@@ -93,12 +104,108 @@ export const packages: Package[] = [
   },
 ];
 
+/**
+ * /services/creative: the work that isn't a website. Social posts, brand
+ * design and creative strategy, sold on their own or next to a site.
+ */
+export const creativePackages: Package[] = [
+  {
+    id: "social-content",
+    name: "Social Media Content",
+    outcome: "A month of posts that look like one brand made them: planned, designed, written and ready to schedule.",
+    includes: [
+      "A content calendar, planned with you at the start of each month",
+      "12 designed posts and carousels",
+      "4 reels or motion posts, cut for Instagram, TikTok and LinkedIn",
+      "Captions written in your brand's voice",
+      "Templates your team can reuse between months",
+    ],
+    timeline: "Monthly",
+    startingFrom: { pk: 80_000, intl: 1_200 }, // DRAFT — market rate, Dec 2026
+    priceSuffix: "/ month",
+  },
+  {
+    id: "brand-design",
+    name: "Brand & Design",
+    outcome: "An identity you can hand to anyone, a printer, a developer or an agency, and get the same brand back.",
+    includes: [
+      "Logo, colour, type and the rules for using them",
+      "A short brand guide, as a PDF and a shareable page",
+      "Social templates, decks and business stationery",
+      "Packaging, print and signage files on request",
+      "Every source file, yours to keep",
+    ],
+    timeline: "2–4 weeks",
+    startingFrom: { pk: 120_000, intl: 1_800 }, // DRAFT — market rate, Dec 2026
+    highlighted: true,
+  },
+  {
+    id: "creative-strategy",
+    name: "Creative Strategy",
+    outcome: "A written plan for what to say, where, and what it should look like, before anyone spends on making it.",
+    includes: [
+      "An audit of your current channels, site and competitors",
+      "Positioning and the few messages worth repeating",
+      "Content pillars and a posting rhythm you can keep up",
+      "Campaign or launch concepts with references",
+      "A one-hour walkthrough with your team",
+    ],
+    timeline: "1–2 weeks",
+    startingFrom: { pk: 60_000, intl: 900 }, // DRAFT — market rate, Dec 2026
+  },
+];
+
+/**
+ * /services/software: full-stack and backend work. No prices on purpose:
+ * software scope varies too much for a "from" number to mean anything, so
+ * each is scoped on a call and fixed per milestone, like the custom quote.
+ */
+export const softwareServices: Omit<Package, "startingFrom">[] = [
+  {
+    id: "web-app",
+    name: "Web Apps & SaaS",
+    outcome: "A product your customers log into: accounts, roles, dashboards, payments and the admin side behind it.",
+    includes: [
+      "Product scoping and a clickable first version early",
+      "Auth, roles and per-customer data isolation",
+      "Web first, with a React Native app when you need one",
+      "Deployed, monitored and handed over with docs",
+    ],
+    timeline: "6–12 weeks",
+  },
+  {
+    id: "business-software",
+    name: "In-house Business Software",
+    outcome: "The internal tool that replaces the spreadsheet, the WhatsApp group and the copy-pasting between them.",
+    includes: [
+      "Admin panels, dashboards and approval flows",
+      "Inventory, bookings, CRM or reporting, built around how you work",
+      "Imports from the spreadsheets you already have",
+      "Automation and AI features where they save real hours",
+    ],
+    timeline: "4–10 weeks",
+    highlighted: true,
+  },
+  {
+    id: "api-backend",
+    name: "APIs, Backends & Databases",
+    outcome: "The part under the app: an API other systems can rely on, and a database that stays fast as it grows.",
+    includes: [
+      "REST and GraphQL APIs, documented",
+      "Integrations with payment, ERP, CRM and messaging systems",
+      "Database design, migrations and query tuning",
+      "Services in Python, Go, Rust, Laravel or Node, whichever fits",
+    ],
+    timeline: "2–8 weeks",
+  },
+];
+
 /** The fourth card. No price by design — it's the "doesn't fit a box" path. */
 export const customQuote = {
   id: "custom" as const,
   name: "Custom quote",
   outcome:
-    "Something that doesn't fit a package — a web app, an AI feature, an installation, or a mix.",
+    "Something that doesn't fit a package — an AI feature, an installation, or a mix.",
   includes: [
     "Scoped after a discovery call",
     "Fixed price per milestone, agreed up front",
@@ -109,6 +216,8 @@ export const customQuote = {
 /** "Something else" is the catch-all at the bottom of the quote form's select. */
 export const projectTypes = [
   ...packages.map((pkg) => ({ value: pkg.id, label: pkg.name })),
+  ...softwareServices.map((pkg) => ({ value: pkg.id, label: pkg.name })),
+  ...creativePackages.map((pkg) => ({ value: pkg.id, label: pkg.name })),
   { value: customQuote.id, label: "Custom project" },
   { value: "other", label: "Something else" },
 ] as const;

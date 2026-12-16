@@ -7,11 +7,15 @@ export const techStack: TechCategory[] = [
   },
   {
     category: "Backend",
-    items: ["Node.js", "Express.js", "Python", "C# / .NET Core", "Go", "REST APIs", "GraphQL"],
+    items: ["Node.js", "Express.js", "Python", "FastAPI", "Go", "Rust", "PHP / Laravel", "C# / .NET Core", "REST APIs", "GraphQL"],
   },
   {
     category: "Data",
-    items: ["PostgreSQL", "SQL Server", "MongoDB"],
+    items: ["PostgreSQL", "SQL Server", "MongoDB", "Supabase"],
+  },
+  {
+    category: "Mobile",
+    items: ["React Native", "Expo"],
   },
   {
     category: "Infrastructure",

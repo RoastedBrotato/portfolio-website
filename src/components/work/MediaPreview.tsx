@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import type { Media } from "@/types";
 import { useReducedMotion } from "@/lib/useReducedMotion";
@@ -46,6 +46,7 @@ export function MediaPreview({
   const reduceMotion = useReducedMotion();
   const saveData = useSyncExternalStore(subscribeNoop, getSaveData, getServerSaveData);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
 
   const playVideo = media?.type === "video" && !reduceMotion && !saveData;
 
@@ -84,6 +85,38 @@ export function MediaPreview({
             Preview coming
           </span>
         </div>
+      ) : playVideo && priority && media.type === "video" ? (
+        /*
+         * Above the fold, the poster is the page's largest paint, and a
+         * <video poster> is fetched late, at low priority and full size. So
+         * the poster goes in as a priority next/image (preloaded, resized,
+         * AVIF/WebP) and the clip fades in over it once it is actually
+         * playing.
+         */
+        <>
+          <Image
+            src={media.poster}
+            alt=""
+            fill
+            sizes={sizes}
+            priority
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+          <video
+            ref={videoRef}
+            src={media.src}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-label={media.alt}
+            onPlaying={() => setPlaying(true)}
+            className={cn(
+              "absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.03]",
+              playing ? "opacity-100" : "opacity-0",
+            )}
+          />
+        </>
       ) : playVideo ? (
         <video
           ref={videoRef}

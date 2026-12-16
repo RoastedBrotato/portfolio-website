@@ -80,7 +80,7 @@ const DISCIPLINES: { word: string; line: string; color: string; object: React.Re
   },
   {
     word: "Art",
-    line: "Illustration, type and the visual direction a brand needs before anything gets built.",
+    line: "Brand identities, social posts and the creative strategy a brand needs before anything gets built.",
     color: "var(--pop-red)",
     object: <Ring />,
     motion: "group-hover:rotate-45",
@@ -94,7 +94,7 @@ const DISCIPLINES: { word: string; line: string; color: string; object: React.Re
   },
   {
     word: "Software",
-    line: "Web apps, dashboards and the backends under them. The part most studios send away.",
+    line: "Web apps, in-house tools, APIs and databases, in Python, Go, Rust, Laravel or TypeScript. The part most studios send away.",
     color: "var(--pop-yellow)",
     object: <Cross />,
     motion: "group-hover:rotate-90",

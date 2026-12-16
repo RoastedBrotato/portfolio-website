@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd, pageMetadata, servicesGraph } from "@/lib/seo";
-import { Plus } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Faq } from "@/components/pricing/Faq";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -14,11 +16,27 @@ import { customQuote, faqs, packages, processSteps } from "@/data/pricing";
 import { siteConfig } from "@/data/config";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Web Design & Development Services",
+  title: "Web Design, Software & Creative Services",
   description:
-    "Web design and development packages from a creative developer in Doha and Islamabad: immersive landing pages, brand websites and interactive 3D product showcases — what's included, timelines and starting prices.",
+    "Services from a creative and full-stack developer in Doha and Islamabad: landing pages, brand websites and interactive 3D, plus web apps, in-house software and APIs, and social media, design and creative strategy. Packages and starting prices.",
   path: "/services",
 });
+
+/** The two other services pages, linked under the website packages. */
+const MORE = [
+  {
+    title: "Software",
+    line: "Web apps, in-house business software, APIs and databases, in Python, Go, Rust, Laravel or TypeScript.",
+    href: "/services/software",
+    cta: "Software services",
+  },
+  {
+    title: "Creative",
+    line: "Social media posts and reels, brand identity and design, and the creative strategy behind them.",
+    href: "/services/creative",
+    cta: "Creative packages and prices",
+  },
+];
 
 /*
  * Formerly /pricing, which now redirects here (next.config.ts). The analytics
@@ -82,7 +100,30 @@ export default function ServicesPage() {
         </div>
       </Section>
 
-      <Section id="process" label="How it works" labelAs="p" tone="plane-1">
+      <Section id="more" label="Beyond websites" tone="plane-1">
+        <h2 className="font-display text-h2 text-foreground max-w-[22ch]">
+          The software under the site, and the content around it.
+        </h2>
+        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+          {MORE.map((item, i) => (
+            <Reveal key={item.href} delay={Math.min(i * 0.08, 0.16)} className="h-full">
+              <Link
+                href={item.href}
+                className="group border-border-strong bg-background hover:border-accent flex h-full flex-col rounded-[var(--radius-lg)] border p-6 transition-colors sm:p-8"
+              >
+                <h3 className="font-display text-foreground text-2xl font-bold tracking-tight">{item.title}</h3>
+                <p className="text-foreground-muted mt-3 text-base leading-relaxed">{item.line}</p>
+                <span className="text-foreground group-hover:text-accent mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium transition-colors">
+                  {item.cta}
+                  <ArrowRight size={14} />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="process" label="How it works" labelAs="p">
         <h2 className="font-display text-h2 text-foreground max-w-2xl font-bold tracking-tight">
           How a project works
         </h2>
@@ -105,26 +146,11 @@ export default function ServicesPage() {
         </ol>
       </Section>
 
-      <Section id="faq" label="FAQ">
-        {/* <details> keeps every answer in the HTML and keyboard-operable with no JS. */}
-        <div className="divide-border border-border-strong max-w-3xl divide-y border-y">
-          {faqs.map((faq) => (
-            <details key={faq.question} className="group">
-              <summary className="text-foreground hover:text-accent flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-bold transition-colors [&::-webkit-details-marker]:hidden">
-                {faq.question}
-                <Plus
-                  size={18}
-                  aria-hidden
-                  className="text-accent shrink-0 transition-transform duration-200 group-open:rotate-45"
-                />
-              </summary>
-              <p className="text-foreground-muted pb-6 text-sm leading-relaxed">{faq.answer}</p>
-            </details>
-          ))}
-        </div>
+      <Section id="faq" label="FAQ" tone="plane-1">
+        <Faq items={faqs} />
       </Section>
 
-      <ContactCTA tone="plane-1" />
+      <ContactCTA />
     </>
   );
 }

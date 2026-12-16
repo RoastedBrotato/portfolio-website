@@ -76,11 +76,16 @@ export function Services({ index, tone }: { index?: number; tone?: SectionTone }
             Start a project
             <ArrowRight size={18} />
           </Button>
-          <p className="text-foreground-subtle text-sm">
-            Need a web app, an AI feature or a backend?{" "}
-            <Link href="/work#engineering" className="text-foreground-muted hover:text-foreground underline decoration-[var(--border-strong)] underline-offset-4 transition-colors">
-              That&apos;s covered too.
+          <p className="text-foreground-subtle max-w-[52ch] text-sm leading-relaxed">
+            Need a web app, in-house software or an API?{" "}
+            <Link href="/services/software" className="text-foreground-muted hover:text-foreground underline decoration-[var(--border-strong)] underline-offset-4 transition-colors">
+              Software services
             </Link>
+            . Posts, brand design or a content plan?{" "}
+            <Link href="/services/creative" className="text-foreground-muted hover:text-foreground underline decoration-[var(--border-strong)] underline-offset-4 transition-colors">
+              Creative packages
+            </Link>
+            .
           </p>
         </div>
       </Reveal>

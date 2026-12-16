@@ -12,6 +12,8 @@ import { Container } from "@/components/ui/Container";
 const footerLinks = [
   { label: "Work", href: "/work" },
   { label: "Services", href: "/services" },
+  { label: "Software", href: "/services/software" },
+  { label: "Creative", href: "/services/creative" },
   { label: "About", href: "/about" },
   { label: "Lab", href: "/lab" },
   { label: "Blog", href: "/blog" },

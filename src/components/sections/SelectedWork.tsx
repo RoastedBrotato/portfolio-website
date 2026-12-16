@@ -33,9 +33,12 @@ export function SelectedWork({
         <SectionLabel>Make it interesting</SectionLabel>
       </Container>
 
-      <Reveal>
+      {/* CSS, not <Reveal>: the lead is above the fold and is the page's
+          largest paint. A JS-driven fade holds it at opacity 0 until the
+          bundle hydrates, which pushed LCP on /work to 3.7s. */}
+      <div className="fade-up">
         <LeadWorkCard item={lead} />
-      </Reveal>
+      </div>
 
       {rest.length > 0 ? (
         <Container className="mt-20 grid grid-cols-1 gap-x-8 gap-y-16 sm:mt-28 sm:grid-cols-2">

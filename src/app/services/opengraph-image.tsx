@@ -6,6 +6,6 @@ export const contentType = ogContentType;
 export default function Image() {
   return renderOgImage({
     tag: "Services",
-    headline: "Immersive landing pages, brand sites and interactive 3D — packages and prices.",
+    headline: "Websites, software and creative work: packages and prices.",
   });
 }

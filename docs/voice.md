@@ -56,10 +56,19 @@ one line of texture, and the About page carries the rest.
 
 ## What the site sells
 
-Websites. Landing pages, brand sites, and the motion and 3D on top. Anything
-that isn't a website (software, automation, AI features, brand work) goes
-through Sufun, my studio, and the site says so instead of offering a
-"custom" option.
+Three things, each with its own page:
+
+- **Websites** (/services): landing pages, brand sites, and the motion and 3D
+  on top. The lead offer, and what the homepage lands on.
+- **Software** (/services/software): web apps and SaaS, in-house business
+  software, APIs and databases, in Python, Go, Rust, Laravel, Node or .NET.
+  Scoped on a call, no "from" price.
+- **Creative** (/services/creative): social media content, brand and design
+  work, and creative strategy, priced like the website packages.
+
+The stack rows on /services/software only link proof that exists. A language
+with no public case study gets a line on what's built with it, never an
+invented project.
 
 ## Avoid / prefer
 

@@ -25,6 +25,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The conversion pages rank just under the homepage: they're where a
     // visitor from a social post is meant to end up.
     { url: `${site}/services`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${site}/services/software`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${site}/services/creative`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site}/quote`, changeFrequency: "yearly", priority: 0.8 },
     { url: `${site}/work`, changeFrequency: "monthly", priority: 0.8 },
     ...getStudies().map((item) => ({

@@ -44,13 +44,14 @@ const geistMono = Geist_Mono({
 /*
  * The display face: a grotesk with some character in it (the g, the a, the
  * ink traps at the heavy weights), used at 800 for the wordmark and every
- * heading. Variable, with the optical-size and width axes so the big sizes
- * draw tighter and the small labels looser.
+ * heading. Variable on the optical-size axis only, so the big sizes
+ * draw tighter and the small labels looser. (The width axis was never used
+ * and added to the one font file every page downloads.)
  */
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
-  axes: ["opsz", "wdth"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -59,9 +60,9 @@ const bricolage = Bricolage_Grotesque({
  * the name: the role, the work and where it's done. Pages override it through
  * the template below; this is the homepage's and the fallback.
  */
-const title = `${siteConfig.name} — ${siteConfig.role} · Websites, Web Apps & 3D in Doha and Islamabad`;
+const title = `${siteConfig.name} — Creative & Full-Stack Software Developer in Doha and Islamabad`;
 const description =
-  "Websites and web apps that win clients: brand sites, bilingual corporate sites, landing pages and SaaS for businesses in Qatar and Pakistan — designed, built and live in weeks. Start a project.";
+  "Creative and full-stack developer in Doha and Islamabad: websites with motion and 3D, web apps, in-house software, APIs and databases, plus social media content and brand design.";
 
 /*
  * Plausible's per-site script URL (Site settings → "Site installation" in the
@@ -79,13 +80,25 @@ export const metadata: Metadata = {
   description,
   keywords: [
     "Creative Developer",
-    "Immersive Website",
+    "Full-Stack Developer",
+    "Software Developer",
+    "Custom Software Development",
+    "In-house Software",
+    "Python Developer",
+    "Go Developer",
+    "Rust Developer",
+    "Laravel Developer",
+    "API Development",
+    "Database Design",
+    "Web Apps",
     "Landing Page",
     "Interactive 3D",
-    "WebGL",
     "Next.js",
-    "Full-Stack Engineer",
-    "AI Engineer",
+    "Social Media Content",
+    "Brand Design",
+    "Creative Strategy",
+    "Doha",
+    "Islamabad",
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
