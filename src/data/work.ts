@@ -16,7 +16,8 @@ import { WorkItem } from "@/types";
  * Entries with `placeholder: true` show up in `next dev` so you can see the
  * layout filled, and are dropped from every build — nothing invented ships.
  *
- * Captures were taken from the live sites on 2 November 2026; re-capture
+ * Captures were taken from the live sites on 2 November 2026 (Habesha on
+ * 16 December 2026); re-capture
  * when a site changes. Lines marked DRAFT are starting points to correct —
  * in particular `scope` for the pieces built with a team.
  */
@@ -244,6 +245,24 @@ export const work: WorkItem[] = [
     caseStudy: "/work/moementum-fit",
   },
   {
+    slug: "habesha",
+    title: "Habesha",
+    featured: true,
+    kind: "Café site · Scroll-driven 3D",
+    location: "Rawalpindi, Pakistan",
+    scope: "Design and build", // DRAFT
+    description:
+      "A one-page story of the Ethiopian coffee ceremony for a café in Bahria Town: a folk-art 3D scene behind the page, roast to pour, driven by scroll.",
+    tags: ["Brand site", "Interactive 3D", "Scroll-driven"],
+    media: {
+      type: "image",
+      src: "/work/habesha/desktop.jpg",
+      alt: "The Habesha homepage: What turns coffee into a tradition?, beside a painted jebena and flying beans",
+    },
+    shots: { desktop: "/work/habesha/desktop.jpg", mobile: "/work/habesha/mobile.jpg" },
+    href: "https://habesha.pk/",
+  },
+  {
     slug: "3dbanao",
     title: "3dbanao",
     kind: "Configurator · E-commerce",
@@ -380,7 +399,7 @@ export function getWork(): WorkItem[] {
   return work.filter((item) => includePlaceholders || !item.placeholder);
 }
 
-/** The homepage five, in order. */
+/** The homepage list, in order. */
 export function getFeaturedWork(): WorkItem[] {
   return getWork().filter((item) => item.featured);
 }

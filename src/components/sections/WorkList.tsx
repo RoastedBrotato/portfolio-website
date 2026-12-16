@@ -27,7 +27,7 @@ export function WorkList({ items, id = "work", className }: { items: WorkItem[];
             <h2 className="font-display text-foreground text-[clamp(3.5rem,9vw,7.5rem)] leading-[0.85]">work</h2>
             <div className="flex flex-col items-start gap-3 sm:items-end sm:pb-2">
               <p className="text-foreground-muted max-w-[34ch] text-base sm:text-right">
-                Five sites live for clients in Qatar and Pakistan. Move over a name to see it.
+                Six sites live for clients in Qatar and Pakistan. Move over a name to see it.
               </p>
               <Link
                 href="/work"
